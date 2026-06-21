@@ -1,0 +1,42 @@
+﻿@using ProductSales.Models
+@model RegisterModel
+
+<div class="d-flex justify-content-center align-items-start pt-5" style="height: 100vh;">
+
+    <div class="card shadow p-4" style="width: 350px;">
+
+        <h3 class="text-center mb-3">Register</h3>
+
+        <form asp-action="Register" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+            <input asp-for="UserName" class="form-control mb-2" placeholder="Username" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+
+            <input asp-for="Email" class="form-control mb-2" placeholder="Email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+
+            <input asp-for="Password" type="password" class="form-control mb-3" placeholder="Password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+
+            <button type="submit" class="btn btn-success w-100">
+                Register
+            </button>
+
+        </form>
+
+        <hr />
+
+        <p class="text-center mb-0">
+            Do you have an account?
+        </p>
+
+        <a asp-action="Login" asp-controller="Auth"
+           class="btn btn-outline-primary w-100 mt-2">
+            Login
+        </a>
+
+    </div>
+
+</div>

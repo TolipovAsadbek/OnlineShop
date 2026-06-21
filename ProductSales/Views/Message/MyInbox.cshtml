@@ -1,0 +1,27 @@
+﻿@model IEnumerable<ProductSales.Data.Model.Message>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Mening xabarlarim</h2>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">Mahsulotlar</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Hali javob kelmagan.</div>
+    }
+    else
+    {
+        @foreach (var msg in Model)
+        {
+            <div class="card mb-3 shadow-sm border-success">
+                <div class="card-header bg-success text-white d-flex justify-content-between">
+                    <span>Sotuvchi: <strong>@msg.Sender?.UserName</strong> — @msg.Product?.Name</span>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">@msg.Text</p>
+                </div>
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,54 @@
+﻿@model ProductSales.ViewModels.ProductEditViewModel
+
+@{
+    ViewBag.Title = "Mahsulotni tahrirlash";
+    var photoFilePath = "~/images/" + (Model.ExistingPhotoFilePath ?? "user.jpg");
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+                <h3 class="text-center mb-4">Mahsulotni tahrirlash</h3>
+
+                <form enctype="multipart/form-data" asp-controller="Products" asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="ExistingPhotoFilePath" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Mahsulot nomi:</label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tavsifi:</label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Narxi (so'm):</label>
+                        <input asp-for="Price" class="form-control" type="number" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Joriy rasm:</label><br />
+                        <img src="@photoFilePath" style="height:100px; object-fit:cover;" class="rounded mb-2" asp-append-version="true" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Yangi rasm (ixtiyoriy):</label>
+                        <input asp-for="Photo" class="form-control" type="file" accept="image/*" />
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning w-100">Yangilash</button>
+                        <a asp-controller="Products" asp-action="MyProducts" class="btn btn-secondary w-100">Bekor qilish</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

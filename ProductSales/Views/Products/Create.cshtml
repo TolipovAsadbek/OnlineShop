@@ -1,0 +1,46 @@
+﻿@model ProductSales.ViewModels.ProductCreateViewModel
+
+@{
+    ViewBag.Title = "Yangi mahsulot qo'shish";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow p-4">
+                <h3 class="text-center mb-4">Yangi mahsulot qo'shish</h3>
+
+                <form enctype="multipart/form-data" asp-controller="Products" asp-action="Create" method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label">Mahsulot nomi:</label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tavsifi:</label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Narxi (so'm):</label>
+                        <input asp-for="Price" class="form-control" type="number" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Rasm:</label>
+                        <input asp-for="Photo" class="form-control" type="file" accept="image/*" />
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success w-100">Saqlash</button>
+                        <a asp-controller="Products" asp-action="MyProducts" class="btn btn-secondary w-100">Bekor qilish</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

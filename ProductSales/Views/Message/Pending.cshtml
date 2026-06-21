@@ -1,0 +1,41 @@
+﻿@model IEnumerable<ProductSales.Data.Model.Message>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Xabarlar (Admin)</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-success">Kutayotgan xabar yo'q.</div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Kimdan (Client)</th>
+                    <th>Kimga (Seller)</th>
+                    <th>Mahsulot</th>
+                    <th>Xabar</th>
+                    <th>Amal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var msg in Model)
+                {
+                    <tr>
+                        <td>@msg.Sender?.UserName</td>
+                        <td>@msg.Receiver?.UserName</td>
+                        <td>@msg.Product?.Name</td>
+                        <td>@msg.Text</td>
+                        <td>
+                            <a asp-controller="Message" asp-action="Approve" asp-route-id="@msg.Id"
+                               class="btn btn-success btn-sm">Tasdiqlash</a>
+                            <a asp-controller="Message" asp-action="Reject" asp-route-id="@msg.Id"
+                               class="btn btn-danger btn-sm">Rad etish</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

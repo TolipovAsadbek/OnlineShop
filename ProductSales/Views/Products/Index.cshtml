@@ -1,0 +1,57 @@
+﻿@model IEnumerable<ProductSales.Data.Model.Product>
+
+<div class="container mt-5">
+
+    @if (User.IsInRole("Seller"))
+    {
+        <div class="mb-3">
+            <a asp-controller="Products" asp-action="Create" class="btn btn-success">Mahsulot qo'shish</a>
+            <a asp-controller="Products" asp-action="MyProducts" class="btn btn-outline-primary ms-2">Mening mahsulotlarim</a>
+        </div>
+    }
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="mb-3">
+            <a asp-controller="Message" asp-action="Pending" class="btn btn-warning">Xabarlar</a>
+        </div>
+    }
+
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            var photoFilePath = "~/images/" + (product.PhotoFilePath ?? "user.jpg");
+
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+                <div class="card h-100">
+                    <img src="@photoFilePath"
+                         class="card-img-top"
+                         style="height:200px; object-fit:cover;" asp-append-version="true" />
+                    <div class="card-body text-center">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text text-muted">@product.Description</p>
+                        <h6 class="text-success">@product.Price so'm</h6>
+                    </div>
+                    <div class="card-footer text-center">
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id"
+                           class="btn btn-primary btn-sm">Ko'rish</a>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Products" asp-action="Edit" asp-route-id="@product.Id"
+                               class="btn btn-warning btn-sm">Tahrirlash</a>
+
+                            <form asp-controller="Products" asp-action="Delete" asp-route-id="@product.Id"
+                                  method="post" class="d-inline">
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                        onclick="return confirm('O\'chirishni tasdiqlaysizmi?')">
+                                    O'chirish
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
